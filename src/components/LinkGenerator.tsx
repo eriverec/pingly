@@ -121,20 +121,14 @@ export const LinkGenerator: React.FC<LinkGeneratorProps> = ({
       {/* Main App Frame */}
       <div className="bg-white dark:bg-[#10131d] rounded-2xl border border-zinc-200/90 dark:border-zinc-800 shadow-sm overflow-hidden">
         {/* Header inside frame */}
-        <div className="px-6 py-5 border-b border-zinc-100 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-              {title || "Generar enlace de WhatsApp"}
-            </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-              {subtitle ||
-                "Crea un enlace directo wa.me con número limpio y mensaje opcional."}
-            </p>
-          </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            <span>Client-side</span>
-          </div>
+        <div className="px-6 py-5 border-b border-zinc-100 dark:border-zinc-800/80">
+          <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+            {title || "Generar enlace de WhatsApp"}
+          </h2>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            {subtitle ||
+              "Crea un enlace directo wa.me con número limpio y mensaje opcional."}
+          </p>
         </div>
 
         {/* 2-Column Grid */}

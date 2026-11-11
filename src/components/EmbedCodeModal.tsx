@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Copy, Check, Code } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 
 interface EmbedCodeModalProps {
   url: string;
@@ -16,23 +16,24 @@ export const EmbedCodeModal: React.FC<EmbedCodeModalProps> = ({
   );
   const [copied, setCopied] = useState(false);
 
-  const whatsappSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.974.551 1.942.872 2.796.872 3.181 0 5.768-2.586 5.768-5.766 0-3.18-2.587-5.758-5.768-5.758zm3.393 8.163c-.144.405-.837.774-1.17.823-.312.045-.694.073-2.133-.518-1.745-.716-2.859-2.484-2.946-2.599-.087-.116-.708-.941-.708-1.794s.448-1.273.607-1.446c.159-.174.346-.217.462-.217.115 0 .232.001.332.006.106.006.248-.04.388.297.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.178.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.102-.115.434-.506.549-.68.116-.173.232-.144.39-.086.159.058 1.011.477 1.184.564.174.087.289.13.332.203.044.072.044.419-.1.824z"/></svg>`;
+  // Full WhatsApp icon with speech bubble and phone handset
+  const whatsappSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24" style="flex-shrink:0;"><path d="M12.01 2.001c-5.502 0-9.98 4.477-9.98 9.979 0 1.758.459 3.473 1.332 4.986L2 22l5.215-1.334a9.92 9.92 0 0 0 4.795 1.229h.004c5.5 0 9.978-4.478 9.978-9.98 0-2.666-1.038-5.172-2.923-7.058A9.914 9.914 0 0 0 12.01 2zM12 20.218a8.28 8.28 0 0 1-4.223-1.152l-.303-.18-3.099.793.827-2.977-.197-.319A8.252 8.252 0 0 1 3.71 11.98c0-4.57 3.719-8.288 8.297-8.288 2.215 0 4.298.863 5.864 2.43 1.566 1.568 2.428 3.652 2.427 5.868 0 4.571-3.72 8.228-8.298 8.228zm4.545-6.205c-.249-.125-1.474-.728-1.703-.811-.228-.083-.395-.124-.561.125s-.644.811-.79 1.018c-.146.208-.291.229-.54.104-.249-.125-1.052-.388-2.004-1.238-.741-.662-1.242-1.48-1.387-1.729-.146-.25-.016-.384.109-.508.112-.112.249-.291.374-.437.125-.145.166-.25.249-.415.083-.166.042-.312-.02-.437s-.562-1.352-.77-1.851c-.203-.487-.409-.42-.562-.428l-.478-.008c-.166 0-.437.062-.665.312s-.873.853-.873 2.08c0 1.227.894 2.412 1.018 2.579.125.166 1.76 2.688 4.264 3.769.596.257 1.061.411 1.424.526.598.19 1.143.163 1.573.1.48-.071 1.474-.603 1.682-1.185.208-.582.208-1.081.146-1.185-.063-.104-.229-.166-.478-.291z"/></svg>`;
 
   let generatedCode = "";
 
   if (buttonType === "standard") {
-    generatedCode = `<a href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background-color:#25D366;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:600;font-family:system-ui,-apple-system,sans-serif;">
+    generatedCode = `<a href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;background-color:#25D366;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:12px;font-size:15px;font-weight:600;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 2px 8px rgba(37,211,102,0.3);line-height:1;">
   ${whatsappSvg}
   <span>${buttonText}</span>
 </a>`;
   } else if (buttonType === "floating") {
-    generatedCode = `<a href="${url}" target="_blank" rel="noopener noreferrer" style="position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;align-items:center;gap:8px;background-color:#25D366;color:#ffffff;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:14px;font-weight:600;font-family:system-ui,-apple-system,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,0.15);">
+    generatedCode = `<a href="${url}" target="_blank" rel="noopener noreferrer" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:inline-flex;align-items:center;justify-content:center;gap:10px;background-color:#25D366;color:#ffffff;text-decoration:none;padding:14px 22px;border-radius:50px;font-size:15px;font-weight:600;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,0.2);line-height:1;">
   ${whatsappSvg}
   <span>${buttonText}</span>
 </a>`;
   } else {
-    generatedCode = `<a href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background-color:#09090b;color:#ffffff;text-decoration:none;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;font-family:system-ui,-apple-system,sans-serif;border:1px solid #27272a;">
-  <span style="color:#25D366;">${whatsappSvg}</span>
+    generatedCode = `<a href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;background-color:#09090b;color:#ffffff;text-decoration:none;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;border:1px solid #27272a;line-height:1;">
+  <span style="color:#25D366;display:inline-flex;align-items:center;">${whatsappSvg}</span>
   <span>${buttonText}</span>
 </a>`;
   }
@@ -102,10 +103,11 @@ export const EmbedCodeModal: React.FC<EmbedCodeModalProps> = ({
         />
       </div>
 
-      <div className="p-3 rounded-lg border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/30 flex items-center justify-center">
+      {/* Button live preview */}
+      <div className="p-4 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/30 flex items-center justify-center min-h-[68px]">
         <div
           dangerouslySetInnerHTML={{ __html: generatedCode }}
-          className="pointer-events-none select-none my-1"
+          className="pointer-events-none select-none my-1 flex items-center justify-center"
         />
       </div>
 
