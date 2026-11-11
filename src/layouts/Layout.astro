@@ -133,6 +133,14 @@ const faqJsonLd = faqSchema.length > 0 ? {
       }
     </script>
 
+    <!-- Google Tag Manager / GA4 -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-TKJ9PGHM"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
@@ -142,6 +150,8 @@ const faqJsonLd = faqSchema.length > 0 ? {
   </head>
 
   <body class="min-h-screen flex flex-col bg-zinc-50/50 dark:bg-[#090a0f] text-zinc-900 dark:text-zinc-100 antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-150">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKJ9PGHM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <Header />
     <main class="flex-1">
       <slot />
