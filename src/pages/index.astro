@@ -1,0 +1,177 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { LinkGenerator } from "@/components/LinkGenerator";
+import { FaqSection, DEFAULT_FAQS } from "@/components/FaqSection";
+import {
+  Sparkles,
+  Zap,
+  Shield,
+  QrCode,
+  MousePointerClick,
+  Share2,
+  CheckCircle,
+  Building,
+  ShoppingBag,
+  Briefcase,
+  UtensilsCrossed,
+} from "lucide-react";
+
+const pageTitle = "Generador de Enlaces de WhatsApp Gratis (wa.me) | Link con Mensaje y QR - Pingly";
+const pageDescription = "Crea tu link personalizado de WhatsApp wa.me 100% gratis. Añade un mensaje predeterminado, genera tu código QR en PNG/SVG y botón web. Sin registros ni pagos.";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  faqSchema={DEFAULT_FAQS}
+>
+  <!-- Hero Section -->
+  <section class="relative pt-10 sm:pt-16 pb-12 overflow-hidden">
+    <!-- Subtle background decorative gradients -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-emerald-500/10 via-emerald-500/5 to-transparent blur-3xl pointer-events-none -z-10" />
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold border border-emerald-300/40 dark:border-emerald-800/40 shadow-xs">
+          <Zap class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <span>Sin registro • Sin límites • 100% Gratis</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+          Generador de Enlaces de <span class="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">WhatsApp</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          Crea tu enlace directo tipo <code class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 font-mono text-sm font-bold">wa.me</code> con mensaje personalizado, código QR listo para imprimir y botón HTML embebible para tu web.
+        </p>
+      </div>
+
+      <!-- Main Interactive Island -->
+      <LinkGenerator client:load initialCountryCode="EC" />
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="py-16 bg-white dark:bg-slate-900 border-y border-slate-200/80 dark:border-slate-800 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          Crea tu enlace en 3 sencillos pasos
+        </h2>
+        <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">
+          Olvídate de confusiones con el formato internacional, el signo más o los ceros sobrantes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="flex flex-col items-center text-center p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 shadow-xs">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 text-xl font-black shadow-inner">
+            1
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            Elige tu país e ingresa tu número
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Selecciona tu país con su bandera y escribe tu número. Limpiamos automáticamente los ceros iniciales, espacios y guiones.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex flex-col items-center text-center p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 shadow-xs">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 text-xl font-black shadow-inner">
+            2
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            Personaliza el mensaje
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Escribe el texto predeterminado que tus clientes verán al abrir tu chat, o elige una de nuestras plantillas rápidas de venta o soporte.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex flex-col items-center text-center p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 shadow-xs">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 text-xl font-black shadow-inner">
+            3
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            Copia, comparte o descarga el QR
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Copia tu enlace listo para pegar en Instagram, TikTok o tu web, y descarga tu código QR en formato PNG o SVG vectorial de alta calidad.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use cases section -->
+  <section class="py-16 bg-slate-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          ¿Para quién es Pingly?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">
+          Diseñado para cualquier persona o negocio que quiera cerrar ventas y atender clientes más rápido.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+            <ShoppingBag class="w-5 h-5" />
+          </div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">
+            Tiendas & E-commerce
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            Coloca tu link en el botón de compra o carrito abandonado para resolver dudas de clientes y cerrar pedidos al instante.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+            <Briefcase class="w-5 h-5" />
+          </div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">
+            Profesionales & Citas
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            Médicos, abogados, consultores y terapeutas pueden permitir que sus pacientes agenden consultas con un solo clic.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <Building class="w-5 h-5" />
+          </div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">
+            Bienes Raíces & Autos
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            Incluye enlaces con el código del inmueble o auto prellenado para saber exactamente qué propiedad le interesa al cliente.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <UtensilsCrossed class="w-5 h-5" />
+          </div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">
+            Restaurantes & Delivery
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            Coloca el código QR en las mesas, menú físico o empaques para pedidos a domicilio y reservas directas por WhatsApp.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section with Schema.org JSON-LD -->
+  <section id="faq" class="border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <FaqSection client:visible />
+  </section>
+</Layout>

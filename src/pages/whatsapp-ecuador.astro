@@ -1,0 +1,122 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { LinkGenerator } from "@/components/LinkGenerator";
+import { FaqSection, type FaqItem } from "@/components/FaqSection";
+import { Zap, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+
+const pageTitle = "Generador de Enlaces de WhatsApp Ecuador (+593) Gratis | Pingly";
+const pageDescription = "Crea tu link de WhatsApp para Ecuador (+593) gratis. Convertimos automáticamente celulares 09XXXXXXXX a formato internacional 593XXXXXXXXX sin errores. Con QR y mensaje.";
+
+const ecuadorFaqs: FaqItem[] = [
+  {
+    question: "¿Cómo crear un enlace de WhatsApp para un número de Ecuador (+593)?",
+    answer:
+      "Solo ingresa tu número celular de Ecuador (por ejemplo, 098 765 4321). Nuestra herramienta quitará automáticamente el 0 inicial y agregará el código internacional +593, generando un enlace perfecto como https://wa.me/593987654321.",
+  },
+  {
+    question: "¿Por qué no funciona si pongo wa.me/0987654321 o wa.me/5930987654321?",
+    answer:
+      "WhatsApp exige el formato internacional E.164 sin el cero inicial del celular y sin el signo '+'. Si dejas el 0 (ej: 593098...), WhatsApp intentará abrir un número inexistente. Pingly resuelve este problema limpiándolo por ti.",
+  },
+  {
+    question: "¿Funciona con todas las operadoras de Ecuador (Claro, Movistar, CNT, Tuenti)?",
+    answer:
+      "Sí, funciona con el 100% de líneas móviles y WhatsApp Business de todas las operadoras del Ecuador.",
+  },
+  {
+    question: "¿Puedo poner el enlace en mi perfil de Instagram o TikTok en Ecuador?",
+    answer:
+      "¡Sí! Es ideal para ponerlo en tu biografía de redes sociales, anuncios de Facebook/Instagram Ads, estados y tarjetas de presentación con código QR.",
+  },
+];
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  faqSchema={ecuadorFaqs}
+>
+  <section class="relative pt-10 sm:pt-16 pb-12 overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-yellow-500/10 via-emerald-500/5 to-transparent blur-3xl pointer-events-none -z-10" />
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold border border-emerald-300/40 dark:border-emerald-800/40 shadow-xs">
+          <span>🇪🇨 Enlaces de WhatsApp para Ecuador</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+          Crear Link de <span class="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">WhatsApp Ecuador</span> (+593)
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          Convierte tu número celular <strong>09XXXXXXXX</strong> en un enlace <code class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 font-mono text-sm font-bold">wa.me/593XXXXXXXXX</code> listo con mensaje personalizado y código QR gratis.
+        </p>
+      </div>
+
+      <!-- Main Interactive Island with Ecuador pre-selected -->
+      <LinkGenerator
+        client:load
+        initialCountryCode="EC"
+        title="Generador de Link WhatsApp Ecuador"
+        subtitle="Ingresa tu celular (ej: 0987654321) y nosotros eliminamos el 0 inicial y formateamos el +593."
+      />
+    </div>
+  </section>
+
+  <!-- Educational Section for Ecuador -->
+  <section class="py-16 bg-white dark:bg-slate-900 border-y border-slate-200/80 dark:border-slate-800 transition-colors">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="text-center space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          El error más común al crear links de WhatsApp en Ecuador
+        </h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+          ¿Por qué tus clientes no pueden escribirte cuando compartes un enlace manual?
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-3xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-900/40 space-y-3">
+          <div class="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-sm">
+            <span class="text-lg">❌</span>
+            <span>Formatos incorrectos que fallan</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm font-mono text-slate-700 dark:text-slate-300">
+            <li class="p-2 rounded-lg bg-white/80 dark:bg-slate-900/80 border border-rose-100 dark:border-rose-900/30">
+              wa.me/0987654321 <span class="text-rose-500 text-[11px] block">(Falta el código de Ecuador 593)</span>
+            </li>
+            <li class="p-2 rounded-lg bg-white/80 dark:bg-slate-900/80 border border-rose-100 dark:border-rose-900/30">
+              wa.me/5930987654321 <span class="text-rose-500 text-[11px] block">(El cero después del 593 rompe el enlace)</span>
+            </li>
+            <li class="p-2 rounded-lg bg-white/80 dark:bg-slate-900/80 border border-rose-100 dark:border-rose-900/30">
+              wa.me/+593 98 765 4321 <span class="text-rose-500 text-[11px] block">(Los espacios y el '+' causan error 404)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/40 space-y-3">
+          <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
+            <span class="text-lg">✅</span>
+            <span>El formato limpio que genera Pingly</span>
+          </div>
+          <div class="p-4 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-emerald-100 dark:border-emerald-900/30 font-mono text-sm text-emerald-700 dark:text-emerald-300 font-bold break-all">
+            https://wa.me/593987654321?text=Hola...
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Pingly detecta si tu número empieza con 09 o si ya pusiste el 593, y produce el enlace internacional perfecto que abre WhatsApp en teléfonos y WhatsApp Web en computadoras.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section with Schema.org JSON-LD -->
+  <section id="faq" class="border-t border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+    <FaqSection
+      client:visible
+      faqs={ecuadorFaqs}
+      title="Preguntas Frecuentes sobre Links de WhatsApp en Ecuador"
+    />
+  </section>
+</Layout>
