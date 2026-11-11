@@ -1,0 +1,22 @@
+{
+  "name": "Pingly - Generador de Enlaces de WhatsApp",
+  "short_name": "Pingly",
+  "description": "Crea enlaces wa.me y códigos QR de WhatsApp gratis con mensaje personalizado.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090a0f",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/logopin.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

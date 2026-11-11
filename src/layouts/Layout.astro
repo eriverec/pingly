@@ -10,19 +10,29 @@ interface Props {
   ogImage?: string;
   keywords?: string;
   faqSchema?: Array<{ question: string; answer: string }>;
+  noindex?: boolean;
 }
 
 const {
-  title = "Generador de Enlaces de WhatsApp Gratis | Crear Link wa.me con Mensaje y QR - Pingly",
+  title = "Generador de Enlaces de WhatsApp Gratis (wa.me) con Mensaje y QR - Pingly",
   description = "Crea tu link personalizado de WhatsApp wa.me gratis con mensaje prellenado, código QR descargable (PNG/SVG) y botón HTML. Sin registro ni límites.",
   canonical,
   ogImage = "https://pingly.me/og-image.png",
-  keywords = "link de whatsapp, crear enlace wa.me, generador qr whatsapp, link directo whatsapp con mensaje, boton whatsapp web, whatsapp ecuador",
+  keywords = "link de whatsapp, crear enlace wa.me, generador qr whatsapp, link directo whatsapp con mensaje, boton whatsapp web, whatsapp ecuador, whatsapp mexico, whatsapp colombia",
   faqSchema = [],
+  noindex = false,
 } = Astro.props;
 
 const siteUrl = "https://pingly.me";
 const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).href;
+
+// WebSite Schema
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Pingly",
+  "url": "https://pingly.me/"
+};
 
 // WebApplication JSON-LD Schema
 const webAppSchema = {
@@ -61,16 +71,23 @@ const faqJsonLd = faqSchema.length > 0 ? {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logopin.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- SEO Meta Tags -->
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#25D366" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
+
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#090a0f" media="(prefers-color-scheme: dark)" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -78,6 +95,9 @@ const faqJsonLd = faqSchema.length > 0 ? {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pingly - Generador de Enlaces y Códigos QR de WhatsApp" />
     <meta property="og:site_name" content="Pingly" />
     <meta property="og:locale" content="es_LA" />
 
@@ -87,6 +107,7 @@ const faqJsonLd = faqSchema.length > 0 ? {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Pingly - Generador de Enlaces y Códigos QR de WhatsApp" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -113,13 +134,14 @@ const faqJsonLd = faqSchema.length > 0 ? {
     </script>
 
     <!-- Schema.org Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
     {faqJsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
     )}
   </head>
 
-  <body class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-150">
+  <body class="min-h-screen flex flex-col bg-zinc-50/50 dark:bg-[#090a0f] text-zinc-900 dark:text-zinc-100 antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-150">
     <Header />
     <main class="flex-1">
       <slot />

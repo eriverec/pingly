@@ -1,0 +1,46 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { ArrowLeft } from "lucide-react";
+
+const pageTitle = "Página no encontrada (404) - Pingly";
+const pageDescription = "La página que buscas no existe o ha sido movida. Regresa al generador de enlaces de WhatsApp.";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  noindex={true}
+>
+  <section class="py-24 px-4 sm:px-6 flex items-center justify-center min-h-[65vh]">
+    <div class="max-w-md w-full text-center space-y-5">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-mono text-xl font-bold border border-zinc-200 dark:border-zinc-700">
+        404
+      </div>
+
+      <div class="space-y-2">
+        <h1 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Página no encontrada
+        </h1>
+        <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          La dirección que ingresaste no existe o ha cambiado de lugar. Puedes regresar a la página principal para crear tu enlace de WhatsApp.
+        </p>
+      </div>
+
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+        <a
+          href="/"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900 text-white text-xs font-medium transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Ir al generador</span>
+        </a>
+        <a
+          href="/generador-qr-whatsapp"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 text-zinc-700 dark:text-zinc-300 text-xs font-medium transition-colors"
+        >
+          <span>Generar código QR</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
