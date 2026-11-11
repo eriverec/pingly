@@ -2,36 +2,30 @@
 import Layout from "@/layouts/Layout.astro";
 import { LinkGenerator } from "@/components/LinkGenerator";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
-import { QrCode, Download, Printer, Smartphone, Sparkles, CheckCircle2 } from "lucide-react";
 
-const pageTitle = "Generador de Códigos QR para WhatsApp Gratis | Descargar PNG y SVG - Pingly";
-const pageDescription = "Crea tu código QR de WhatsApp gratis en alta definición. Descárgalo en PNG o SVG vectorial listo para imprimir en tarjetas de presentación, menús y vitrinas.";
+const pageTitle = "Generador de Códigos QR para WhatsApp | Descargar PNG y SVG - Pingly";
+const pageDescription = "Genera códigos QR para WhatsApp listos para escanear e imprimir. Descárgalos en PNG de alta resolución o formato vectorial SVG sin coste ni registro.";
 
 const qrFaqs: FaqItem[] = [
   {
     question: "¿Cómo funciona el código QR para WhatsApp?",
     answer:
-      "Al escanear el código QR con la cámara de cualquier teléfono móvil (Android o iPhone), se abrirá automáticamente la aplicación de WhatsApp con una conversación directa a tu número de teléfono y el mensaje que hayas configurado.",
+      "Al escanear el código con la cámara de cualquier teléfono móvil (iOS o Android), se abrirá directamente una conversación de WhatsApp hacia tu número con el mensaje preconfigurado.",
   },
   {
-    question: "¿Qué formato debo descargar: PNG o SVG?",
+    question: "¿Qué formato conviene descargar: PNG o SVG?",
     answer:
-      "Descarga PNG para compartir en redes sociales, páginas web, correos o firmas digitales. Descarga SVG (vectorial) si vas a enviar el archivo a una imprenta para tarjetas de presentación, volantes, folletos, carteles grandes o stickers, ya que el SVG se puede ampliar a cualquier tamaño sin perder nitidez.",
+      "PNG (700px) es ideal para pantallas, correos y redes sociales. SVG es un formato vectorial matemático que no pierde resolución al ampliarse, óptimo para enviar a imprenta y plasmarlo en tarjetas, menús o vinilos publicitarios.",
   },
   {
-    question: "¿El código QR de WhatsApp tiene fecha de caducidad?",
+    question: "¿El código QR de WhatsApp tiene caducidad?",
     answer:
-      "No, el código QR no caduca nunca. Seguirá funcionando de forma indefinida mientras sigas teniendo activo ese número de WhatsApp.",
+      "No caduca nunca. Seguirá funcionando mientras el número de teléfono continúe activo en WhatsApp.",
   },
   {
-    question: "¿Puedo poner el código QR en mi tienda física o vitrina?",
+    question: "¿Es gratis descargar los códigos QR?",
     answer:
-      "¡Totalmente! Es la mejor manera de que las personas que pasen por tu local o restaurante puedan guardarte y chatear contigo de inmediato sin tener que teclear manualmente tu número de teléfono.",
-  },
-  {
-    question: "¿Es gratis descargar el código QR?",
-    answer:
-      "Sí, 100% gratuito. No cobramos suscripciones, no requerimos tarjetas de crédito ni te pedimos registrarte.",
+      "Sí, es totalmente gratuito y sin límites de generación o descarga.",
   },
 ];
 ---
@@ -41,94 +35,75 @@ const qrFaqs: FaqItem[] = [
   description={pageDescription}
   faqSchema={qrFaqs}
 >
-  <section class="relative pt-10 sm:pt-16 pb-12 overflow-hidden">
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-emerald-500/10 via-teal-500/5 to-transparent blur-3xl pointer-events-none -z-10" />
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-3xl mx-auto space-y-4 mb-10">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold border border-emerald-300/40 dark:border-emerald-800/40 shadow-xs">
-          <QrCode class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-          <span>QR de Alta Resolución • PNG y Vectorial SVG</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.15]">
-          Generador de <span class="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">Código QR</span> para WhatsApp
+  <section class="pt-12 sm:pt-16 pb-14 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto space-y-8">
+      <div class="max-w-2xl mx-auto text-center space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          Código QR para WhatsApp
         </h1>
-
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
-          Crea tu código QR personalizado para WhatsApp y descárgalo en segundos. Ideal para imprimir en material publicitario o compartir en tus redes.
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Genera códigos QR de alta definición para chatear directamente. Descárgalos en formato PNG o SVG vectorial listo para imprimir.
         </p>
       </div>
 
-      <!-- Main Interactive Island preselected on QR tab -->
       <LinkGenerator
         client:load
         initialCountryCode="EC"
         defaultActiveTab="qr"
-        title="Genera tu Código QR de WhatsApp"
-        subtitle="Ingresa tu número de WhatsApp y descarga tu código QR en formato PNG o SVG vectorial."
+        title="Generador de Código QR WhatsApp"
+        subtitle="Ingresa el número y descarga tu código QR en PNG o SVG vectorial."
       />
     </div>
   </section>
 
-  <!-- QR Printing guide section -->
-  <section class="py-16 bg-white dark:bg-slate-900 border-y border-slate-200/80 dark:border-slate-800 transition-colors">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          ¿Dónde imprimir tu código QR de WhatsApp?
+  <!-- Applications section -->
+  <section class="py-16 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-[#07080c] transition-colors">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="max-w-xl mb-10">
+        <h2 class="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Usos habituales del código QR
         </h2>
-        <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">
-          Aprovecha cada punto de contacto con tus clientes para iniciar una conversación directa.
+        <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+          Facilita el contacto directo desde medios físicos y digitales.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <Printer class="w-6 h-6" />
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white">
-            Tarjetas de presentación
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#10131d] space-y-2">
+          <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            Tarjetas de visita y folletos
           </h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Nadie quiere escribir números a mano. Con un QR en el reverso de tu tarjeta personal, tus contactos te escribirán en un segundo.
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            Elimina la necesidad de teclear el número a mano. Un escaneo rápido abre la conversación en el móvil del cliente.
           </p>
         </div>
 
-        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-teal-100 dark:bg-teal-950/80 text-teal-600 dark:text-teal-400 flex items-center justify-center">
-            <Smartphone class="w-6 h-6" />
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white">
-            Mesas y cartas de restaurante
+        <div class="p-5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#10131d] space-y-2">
+          <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            Cartas y mesas de restaurante
           </h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Coloca stickers acrílicos con tu QR para que los comensales soliciten la cuenta, hagan pedidos adicionales o dejen una reseña.
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            Permite a los comensales solicitar la cuenta, consultar información o pedir a domicilio directamente por chat.
           </p>
         </div>
 
-        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-cyan-100 dark:bg-cyan-950/80 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
-            <Download class="w-6 h-6" />
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white">
-            Vitrinas, empaques y cajas
+        <div class="p-5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#10131d] space-y-2">
+          <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            Vitrinas y cajas de producto
           </h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Imprime tu QR en la cinta de embalaje o caja de delivery para compras recurrentes y atención postventa inmediata.
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            Imprime el QR en empaques para facilitar recompras y consultas postventa inmediatas.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ Section with Schema.org JSON-LD -->
-  <section id="faq" class="border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+  <section id="faq" class="border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#090a0f]">
     <FaqSection
       client:visible
       faqs={qrFaqs}
-      title="Preguntas Frecuentes sobre el Código QR de WhatsApp"
+      title="Preguntas frecuentes sobre códigos QR"
     />
   </section>
 </Layout>

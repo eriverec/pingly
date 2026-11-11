@@ -3,19 +3,14 @@ import Layout from "@/layouts/Layout.astro";
 import { LinkGenerator } from "@/components/LinkGenerator";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
 
-const pageTitle = "Generador de Enlaces de WhatsApp España (+34) Gratis | Pingly";
-const pageDescription = "Crea tu enlace de WhatsApp para España (+34) gratis. Para móviles de 9 dígitos que empiezan por 6 o 7. Con mensaje predefinido y código QR.";
+const pageTitle = "Generador de Enlaces de WhatsApp España (+34) - Pingly";
+const pageDescription = "Crea tu enlace de WhatsApp para España (+34). Válido para teléfonos móviles de 9 dígitos que comienzan por 6 o 7 con QR vectorial y mensaje.";
 
 const espanaFaqs: FaqItem[] = [
   {
     question: "¿Cómo crear un enlace de WhatsApp para un número de España (+34)?",
     answer:
-      "Solo introduce tu número móvil de 9 dígitos (que empieza por 6 o 7, ej: 612 345 678). Pingly añade el prefijo internacional de España +34, creando un enlace como https://wa.me/34612345678.",
-  },
-  {
-    question: "¿Es compatible con WhatsApp Business y todas las operadoras (Movistar, Vodafone, Orange, Yoigo, Digi)?",
-    answer:
-      "Sí, es totalmente compatible con cualquier número móvil y cuenta de WhatsApp en España.",
+      "Introduce tu móvil de 9 dígitos (que empieza por 6 o 7). Pingly agrega el prefijo internacional de España +34 para generar https://wa.me/34612345678.",
   },
 ];
 ---
@@ -25,38 +20,31 @@ const espanaFaqs: FaqItem[] = [
   description={pageDescription}
   faqSchema={espanaFaqs}
 >
-  <section class="relative pt-10 sm:pt-16 pb-12 overflow-hidden">
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-amber-500/10 via-emerald-500/5 to-transparent blur-3xl pointer-events-none -z-10" />
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-3xl mx-auto space-y-4 mb-10">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold border border-emerald-300/40 dark:border-emerald-800/40 shadow-xs">
-          <span>🇪🇸 Enlaces de WhatsApp para España</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.15]">
-          Crear Link de <span class="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">WhatsApp España</span> (+34)
+  <section class="pt-12 sm:pt-16 pb-14 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto space-y-8">
+      <div class="max-w-2xl mx-auto text-center space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          WhatsApp España (+34)
         </h1>
-
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
-          Genera tu enlace directo <code class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 font-mono text-sm font-bold">wa.me/346XXXXXXXX</code> con mensaje predeterminado y código QR descargable sin costo.
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Genera enlaces <code class="font-mono text-zinc-800 dark:text-zinc-200 bg-zinc-200/50 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded text-xs">wa.me/346XXXXXXXX</code> para teléfonos móviles de 9 dígitos con mensaje y QR vectorial.
         </p>
       </div>
 
       <LinkGenerator
         client:load
         initialCountryCode="ES"
-        title="Generador de Link WhatsApp España"
-        subtitle="Introduce tu teléfono móvil de 9 dígitos (ej: 612345678) y obtén tu enlace y QR al instante."
+        title="Generador de Enlaces España"
+        subtitle="Introduce tu teléfono móvil de 9 dígitos (ej: 612345678)."
       />
     </div>
   </section>
 
-  <section id="faq" class="border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+  <section id="faq" class="border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#090a0f]">
     <FaqSection
       client:visible
       faqs={espanaFaqs}
-      title="Preguntas Frecuentes sobre Links de WhatsApp en España"
+      title="Preguntas frecuentes sobre enlaces en España"
     />
   </section>
 </Layout>

@@ -3,24 +3,19 @@ import Layout from "@/layouts/Layout.astro";
 import { LinkGenerator } from "@/components/LinkGenerator";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
 
-const pageTitle = "Generador de Enlaces de WhatsApp México (+52) Gratis | Pingly";
-const pageDescription = "Crea tu link de WhatsApp para México (+52) gratis con mensaje y código QR. Compatible con Telcel, AT&T y Movistar sin el prefijo '1'.";
+const pageTitle = "Generador de Enlaces de WhatsApp México (+52) - Pingly";
+const pageDescription = "Crea tu link de WhatsApp para México (+52) con mensaje y código QR listo. Formato estándar para números de 10 dígitos.";
 
 const mexicoFaqs: FaqItem[] = [
   {
     question: "¿Cómo crear un link de WhatsApp en México con +52?",
     answer:
-      "Ingresa tus 10 dígitos (por ejemplo 55 1234 5678). Pingly le añadirá automáticamente el código internacional +52, generando un enlace como https://wa.me/525512345678.",
+      "Ingresa tus 10 dígitos (clave lada + número). Pingly agrega el prefijo internacional +52, generando un enlace wa.me/525512345678.",
   },
   {
-    question: "¿Todavía se necesita el dígito '1' después del 52 para WhatsApp en México?",
+    question: "¿Se requiere el prefijo '1' después del 52?",
     answer:
-      "Históricamente México requería agregar un '1' después de +52 para números móviles. Sin embargo, en el nuevo formato estándar y en la API wa.me actual, ya no se requiere. Pingly genera el formato moderno y compatible.",
-  },
-  {
-    question: "¿Funciona en Ciudad de México, Guadalajara, Monterrey y todo el país?",
-    answer:
-      "Sí, funciona para todas las claves lada de México y con todas las compañías celulares (Telcel, AT&T, Movistar, Bait, etc.).",
+      "En el formato actual de la API wa.me ya no se requiere añadir el '1' para números celulares de México. Pingly formatea el número según la norma vigente.",
   },
 ];
 ---
@@ -30,38 +25,31 @@ const mexicoFaqs: FaqItem[] = [
   description={pageDescription}
   faqSchema={mexicoFaqs}
 >
-  <section class="relative pt-10 sm:pt-16 pb-12 overflow-hidden">
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-green-500/10 via-emerald-500/5 to-transparent blur-3xl pointer-events-none -z-10" />
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-3xl mx-auto space-y-4 mb-10">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold border border-emerald-300/40 dark:border-emerald-800/40 shadow-xs">
-          <span>🇲🇽 Enlaces de WhatsApp para México</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.15]">
-          Crear Link de <span class="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">WhatsApp México</span> (+52)
+  <section class="pt-12 sm:pt-16 pb-14 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto space-y-8">
+      <div class="max-w-2xl mx-auto text-center space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          WhatsApp México (+52)
         </h1>
-
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
-          Genera tu enlace directo tipo <code class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 font-mono text-sm font-bold">wa.me/52XXXXXXXXXX</code> con mensaje predeterminado y código QR descargable sin costo.
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Genera enlaces <code class="font-mono text-zinc-800 dark:text-zinc-200 bg-zinc-200/50 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded text-xs">wa.me/52XXXXXXXXXX</code> para teléfonos móviles de 10 dígitos con mensaje y QR vectorial.
         </p>
       </div>
 
       <LinkGenerator
         client:load
         initialCountryCode="MX"
-        title="Generador de Link WhatsApp México"
-        subtitle="Escribe tus 10 dígitos (clave LADA + número) y obtén tu link y QR instantáneamente."
+        title="Generador de Enlaces México"
+        subtitle="Escribe tus 10 dígitos (clave LADA + número local)."
       />
     </div>
   </section>
 
-  <section id="faq" class="border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+  <section id="faq" class="border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#090a0f]">
     <FaqSection
       client:visible
       faqs={mexicoFaqs}
-      title="Preguntas Frecuentes sobre Links de WhatsApp en México"
+      title="Preguntas frecuentes sobre enlaces en México"
     />
   </section>
 </Layout>
